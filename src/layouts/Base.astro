@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#1C2633" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BarberShop',
+      name: "Charles & Al's Barbershop",
+      foundingDate: '1970',
+      telephone: '+1-864-654-3421',
+      paymentAccepted: 'Cash, Check',
+      priceRange: '$',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '391 College Avenue, Clemson Centre',
+        addressLocality: 'Clemson',
+        addressRegion: 'SC',
+        postalCode: '29631',
+        addressCountry: 'US',
+      },
+      openingHoursSpecification: [{
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '08:00',
+        closes: '17:00',
+      }],
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

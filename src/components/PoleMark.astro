@@ -1,0 +1,35 @@
+---
+// Barber pole with comb and shears: the shop's mark, drawn from the koozie artwork.
+interface Props { class?: string; title?: string }
+const { class: cls = '', title } = Astro.props;
+const id = `p${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class={cls} viewBox="0 0 120 140" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} xmlns="http://www.w3.org/2000/svg">
+  {title && <title>{title}</title>}
+  <defs>
+    <clipPath id={`${id}-tube`}><rect x="47" y="34" width="26" height="72" rx="3" /></clipPath>
+  </defs>
+  <!-- comb -->
+  <g transform="rotate(-24 34 74)" fill="currentColor">
+    <rect x="26" y="34" width="9" height="74" rx="2" />
+    {Array.from({ length: 11 }, (_, i) => <rect x="35" y={38 + i * 6.2} width="9" height="3.2" rx="1" />)}
+  </g>
+  <!-- shears -->
+  <g transform="rotate(22 88 74)" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+    <circle cx="80" cy="102" r="7" />
+    <circle cx="96" cy="102" r="7" />
+    <path d="M83 95 L92 38 M93 95 L84 38" />
+  </g>
+  <!-- pole -->
+  <circle cx="60" cy="16" r="10" fill="currentColor" />
+  <rect x="44" y="25" width="32" height="9" rx="2" fill="currentColor" />
+  <rect x="47" y="34" width="26" height="72" rx="3" fill="#FBF8F2" />
+  <g clip-path={`url(#${id}-tube)`}>
+    {Array.from({ length: 7 }, (_, i) => (
+      <path d={`M40 ${40 + i * 20} L80 ${20 + i * 20} L80 ${28 + i * 20} L40 ${48 + i * 20} Z`} fill={i % 2 ? 'var(--color-pole-blue, #1F3A5F)' : 'var(--color-pole-red, #A3302A)'} />
+    ))}
+  </g>
+  <rect x="47" y="34" width="26" height="72" rx="3" fill="none" stroke="currentColor" stroke-width="3" />
+  <rect x="44" y="106" width="32" height="9" rx="2" fill="currentColor" />
+  <path d="M50 115 h20 l-4 9 h-12 z" fill="currentColor" />
+</svg>
