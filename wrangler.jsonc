@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers config: serve the static Astro build from ./dist.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "charles-and-als-barbershop",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
